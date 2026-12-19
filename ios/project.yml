@@ -1,0 +1,32 @@
+name: SurfaceWidgets
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+targets:
+  SurfaceWidgets:
+    type: framework
+    platform: iOS
+    sources: [Bridge.swift, Shared.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.surfacephp.widgets.bridge
+        GENERATE_INFOPLIST_FILE: YES
+  SurfaceWidgetsExtension:
+    type: app-extension
+    platform: iOS
+    sources: [Extension.swift, Shared.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(APP_ID).widgets"
+    info:
+      path: Extension.plist
+      properties:
+        CFBundleDisplayName: Widgets
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        SurfaceWidgetGroup: "$(SURFACE_WIDGETS_GROUP)"
