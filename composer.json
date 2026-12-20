@@ -1,6 +1,7 @@
 {
     "name": "surfacephp/widgets",
     "description": "Home screen text widgets for Android and iOS",
+    "type": "library",
     "license": "MIT",
     "require": {
         "php": "^8.4",
