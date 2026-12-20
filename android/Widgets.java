@@ -21,17 +21,17 @@ public final class Widgets implements SurfacePlugin {
     public static final class Provider extends AppWidgetProvider {
         @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
             SharedPreferences prefs = context.getSharedPreferences("surface_widget", 0);
-            RemoteViews view = new RemoteViews(context.getPackageName(),android.R.layout.simple_list_item_2);
+            // The plugin is compiled in the host namespace; resolve merged resources there.
+            String pkg = context.getPackageName();
+            int layout = context.getResources().getIdentifier("surface_widget_content", "layout", pkg);
+            int root = context.getResources().getIdentifier("surface_widget_root", "id", pkg);
+            RemoteViews view = new RemoteViews(pkg, layout);
             view.setTextViewText(android.R.id.text1, prefs.getString("title",
                     context.getApplicationInfo().loadLabel(context.getPackageManager()).toString()));
             view.setTextViewText(android.R.id.text2,prefs.getString("body",""));
-            for (int id : new int[]{android.R.id.text1, android.R.id.text2}) {
-                view.setTextColor(id, android.graphics.Color.WHITE);
-                view.setInt(id,"setBackgroundColor",0xff22252c);
-                Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-                if (launch != null) view.setOnClickPendingIntent(id, PendingIntent.getActivity(context,0,launch,
-                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-            }
+            Intent launch = context.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (launch != null) view.setOnClickPendingIntent(root, PendingIntent.getActivity(context,0,launch,
+                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
             if (ids.length > 0) manager.updateAppWidget(ids,view);
         }
     }
