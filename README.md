@@ -4,15 +4,12 @@
 
 <p align="center"><strong>Home screen text widgets for Android and iOS</strong></p>
 
-<p align="center">
-  <a href="https://packagist.org/packages/surfacephp/widgets"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/widgets?style=flat-square&amp;logo=packagist"></a>
-</p>
-
 <p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
 
 Android home screen text widgets.
 
-Install with `composer require surfacephp/widgets`. Rebuild the native app.
+With the private catalog configured, run `surface plugin add widgets` in
+the project and rebuild the native app.
 
 ```php
 use Surface\Widgets\Widgets;
@@ -23,14 +20,29 @@ Widgets::pin();
 
 update persists one title and body shared by all instances and returns the number updated. pin requests launcher confirmation; true means the request was submitted. Tap the widget to launch the app. Do not show sensitive data on a shared home screen.
 
-Run `composer test` for the PHP bridge contract. Native behavior requires a device.
- Regenerate the manifest AAR with `python3 bin/manifest` after editing XML.
+## Migration to 1.0.0
+
+Keep your widget provider name and app ID. Use a nonblank title of at most
+120 UTF-8 bytes and a body of at most 1,024 bytes. Invalid text raises
+`InvalidArgumentException`. On Android handle `widget_unavailable` and a
+`false` pin request. A count of zero means no widget is currently placed.
+Linux has no widget host for this plugin.
+
+Run `composer test` for the PHP bridge contract. The `panels` example tests
+launcher cancellation, approval, tapping and updating an existing instance.
+Regenerate the manifest AAR with `php bin/manifest` after editing XML.
 
 ## iOS
 
 Set `SURFACE_WIDGETS_GROUP` to the shared App Group (e.g. group.dev.example.app).
 Both targets need that group entitlement. update returns true after requesting a timeline reload.
 Add the widget manually from the Home Screen; pin is Android only. See ios/README.md.
+
+On iOS and macOS `pin()` reports `widget_unavailable` without opening a
+dialog. For `update()` check `missing_framework`, `invalid_framework` and the
+shared group if the call fails. A request that has not replied in 30 seconds
+reports `widget_timeout`; shutdown reports `host_closed`. Repeating an update
+with the same title and body is safe. The OS schedules the actual redraw.
 
 
 ## Desktop support

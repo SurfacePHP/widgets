@@ -15,6 +15,7 @@
     "extra": {
         "surfacephp": {
             "plugin": "widgets",
+            "desktopPlatforms": ["macos", "windows"],
             "android": {
                 "class": "dev.surfacephp.plugins.widgets.Widgets",
                 "sources": "android",
